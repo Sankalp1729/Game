@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --top-bar-h: 4rem;
+  --bottom-bar-h: 5rem;
+  --cell-min-touch: 36px;
+  --paper-bg: #faf4e4;
+  --paper-card: #fffdf6;
+  --paper-card-alt: #f4ebd4;
+  --paper-line: rgba(98, 148, 198, 0.28);
+  --paper-margin: rgba(214, 69, 69, 0.55);
+  --paper-border: #d7ccb2;
+  --spiral-ring: #5a6270;
+  --spiral-hole: #cbbda0;
+  --ink-primary: #1f2b44;
+  --ink-blue: #184ea3;
+  --ink-red: #c62828;
+  --ink-pencil: #5d6473;
+  --ink-amber: #b45309;
+  --ink-green: #166534;
+  --highlight-cell: rgba(24, 78, 163, 0.14);
+  --highlight-ruler: rgba(24, 78, 163, 0.05);
+  --shadow-paper: 0 12px 32px rgba(45, 35, 18, 0.12);
+}
+
+[data-theme='dark'] {
+  --paper-bg: #171b23;
+  --paper-card: #1f2530;
+  --paper-card-alt: #252d3b;
+  --paper-line: rgba(148, 163, 184, 0.13);
+  --paper-margin: rgba(239, 108, 108, 0.4);
+  --paper-border: #333c4d;
+  --spiral-ring: #94a3b8;
+  --spiral-hole: #0d1016;
+  --ink-primary: #edeae2;
+  --ink-blue: #7cc6fe;
+  --ink-red: #ff7b7b;
+  --ink-pencil: #9ca7b8;
+  --ink-amber: #fbbf24;
+  --ink-green: #6ee7b7;
+  --highlight-cell: rgba(124, 198, 254, 0.18);
+  --highlight-ruler: rgba(124, 198, 254, 0.06);
+  --shadow-paper: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  font-family: 'Patrick Hand', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.notebook-sheet {
+  position: relative;
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(rgba(120, 100, 60, 0.04) 1px, transparent 0),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      var(--paper-line) 27px,
+      var(--paper-line) 28px
+    );
+  background-size: 18px 18px, 100% 28px;
+}
+
+[data-theme='dark'] .notebook-sheet {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      var(--paper-line) 27px,
+      var(--paper-line) 28px
+    );
+  background-size: 18px 18px, 100% 28px;
+}
+
+.notebook-card {
+  background-color: var(--paper-card);
+  border: 1.5px solid var(--paper-border);
+  box-shadow: var(--shadow-paper);
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+.font-note {
+  font-family: 'Patrick Hand', cursive;
+}
+
+.font-coord {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-red-margin {
+  border-left: 2px solid var(--paper-margin);
+}
+
+/* Subtle custom scrollbar matching paper */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--paper-border);
+  border-radius: 999px;
+}
